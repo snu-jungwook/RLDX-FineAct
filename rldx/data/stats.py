@@ -122,6 +122,12 @@ def generate_stats(dataset_path: Path | str):
     for feature in le_features:
         if "observation.velocity" in feature:  # NOTE(TY):SKIP VELOCITY for ALLEX
             continue
+        # Skip features whose declared shape contains a 0 dim (e.g. humanoid
+        # tactile.values shape=[0,0] is a ragged placeholder — rows have
+        # non-uniform nested shape and break np.asarray/vstack downstream).
+        shape = le_features[feature].get("shape", [])
+        if any(d == 0 for d in shape):
+            continue
         if "float" in le_features[feature]["dtype"]:
             lowdim_features.append(feature)
     if check_stats_validity(dataset_path, lowdim_features):

@@ -1,5 +1,5 @@
 from rldx.configs.data.embodiment_configs import register_modality_config
-from rldx.data.embodiment_tags import get_embodimenttag_by_name
+from rldx.data.embodiment_tags import EmbodimentTag, get_embodimenttag_by_name
 from rldx.data.types import (
     ActionConfig,
     ActionFormat,
@@ -7,6 +7,11 @@ from rldx.data.types import (
     ActionType,
     ModalityConfig,
 )
+
+# gr1_unified.* 데이터셋 (EmbodimentTag.GENERAL_EMBODIMENT) 용 modality config 등록.
+# --modality-config-path 가 단일 파일만 받으므로 여기서 chain-import 해서
+# 한 번에 둘 다 등록되도록 함.
+import rldx.configs.data.gr1_config  # noqa: F401, E402
 
 
 PRETRAIN_MODALITY_CONFIGS = {
@@ -17,11 +22,19 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -41,7 +54,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -55,11 +68,19 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -79,7 +100,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -93,11 +114,19 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -117,7 +146,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -131,11 +160,19 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -155,7 +192,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -169,11 +206,19 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -193,7 +238,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -207,11 +252,17 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["joint_position"],
+            modality_keys=[
+                "joint_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -231,7 +282,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -245,11 +296,17 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["none"],
+            modality_keys=[
+                "none"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -269,7 +326,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -283,11 +340,18 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["joint_position", "gripper_position"],
+            modality_keys=[
+                "joint_position",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -307,7 +371,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -321,11 +385,19 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -345,7 +417,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -359,11 +431,18 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["joint_position", "gripper_position"],
+            modality_keys=[
+                "joint_position",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -383,7 +462,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -397,11 +476,15 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position"],
+            modality_keys=[
+                "end_effector_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position"],
+            modality_keys=[
+                "end_effector_position"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -409,7 +492,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -423,11 +506,19 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -447,7 +538,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -461,11 +552,18 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["joint_position", "gripper_position"],
+            modality_keys=[
+                "joint_position",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -485,7 +583,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -499,11 +597,19 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -523,7 +629,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -537,11 +643,19 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -561,7 +675,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -575,11 +689,17 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["joint_position"],
+            modality_keys=[
+                "joint_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -599,7 +719,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -613,11 +733,19 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -637,7 +765,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -651,11 +779,19 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -675,7 +811,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -689,11 +825,19 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -713,7 +857,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -727,11 +871,19 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -751,7 +903,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -765,11 +917,18 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["joint_position", "gripper_position"],
+            modality_keys=[
+                "joint_position",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -789,7 +948,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -803,11 +962,18 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["joint_position", "gripper_position"],
+            modality_keys=[
+                "joint_position",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -827,7 +993,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -841,11 +1007,19 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -865,7 +1039,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -875,17 +1049,23 @@ PRETRAIN_MODALITY_CONFIGS = {
     "bc_z": {
         "video": ModalityConfig(
             delta_indices=[0],
-            modality_keys=[
-                "primary",
-            ],
+            modality_keys=["primary",],
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -905,7 +1085,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -919,11 +1099,19 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -943,7 +1131,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -957,11 +1145,19 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_position"
+            ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
+            modality_keys=[
+                "end_effector_position",
+                "end_effector_rotation",
+                "gripper_close"
+            ],
             action_configs=[
                 # end_effector_position
                 ActionConfig(
@@ -981,120 +1177,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
-        ),
-        "language": ModalityConfig(
-            delta_indices=[0],
-            modality_keys=["annotation.human.action.task_description"],
-        ),
-    },
-    "droid": {
-        "video": ModalityConfig(
-            delta_indices=[0],
-            modality_keys=["primary", "secondary", "wrist"],
-        ),
-        "state": ModalityConfig(
-            delta_indices=[0],
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_position"],
-        ),
-        "action": ModalityConfig(
-            delta_indices=list(range(16)),
-            modality_keys=["end_effector_position", "end_effector_rotation", "gripper_close"],
-            action_configs=[
-                # end_effector_position
-                ActionConfig(
-                    rep=ActionRepresentation.DELTA,
-                    type=ActionType.EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-                # end_effector_rotation
-                ActionConfig(
-                    rep=ActionRepresentation.DELTA,
-                    type=ActionType.EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-                # gripper_close
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-            ],
-        ),
-        "language": ModalityConfig(
-            delta_indices=[0],
-            modality_keys=["annotation.human.action.task_description"],
-        ),
-    },
-    "agibot_dexhand": {
-        "video": ModalityConfig(
-            delta_indices=[0],
-            modality_keys=["primary"],
-        ),
-        "state": ModalityConfig(
-            delta_indices=[0],
-            modality_keys=["state"],
-        ),
-        "action": ModalityConfig(
-            delta_indices=list(range(16)),
-            modality_keys=["action"],
-            action_configs=[
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-            ],
-        ),
-        "language": ModalityConfig(
-            delta_indices=[0],
-            modality_keys=["annotation.human.action.task_description"],
-        ),
-    },
-    "agibot_gripper": {
-        "video": ModalityConfig(
-            delta_indices=[0],
-            modality_keys=["primary", "wrist_left", "wrist_right"],
-        ),
-        "state": ModalityConfig(
-            delta_indices=[0],
-            modality_keys=["state"],
-        ),
-        "action": ModalityConfig(
-            delta_indices=list(range(16)),
-            modality_keys=["action"],
-            action_configs=[
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-            ],
-        ),
-        "language": ModalityConfig(
-            delta_indices=[0],
-            modality_keys=["annotation.human.action.task_description"],
-        ),
-    },
-    "galaxea": {
-        "video": ModalityConfig(
-            delta_indices=[0],
-            modality_keys=["primary", "wrist_left", "wrist_right"],
-        ),
-        "state": ModalityConfig(
-            delta_indices=[0],
-            modality_keys=["state"],
-        ),
-        "action": ModalityConfig(
-            delta_indices=list(range(16)),
-            modality_keys=["action"],
-            action_configs=[
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -1144,7 +1227,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -1194,7 +1277,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],
@@ -1208,53 +1291,14 @@ PRETRAIN_MODALITY_CONFIGS = {
         ),
         "state": ModalityConfig(
             delta_indices=[0],
-            modality_keys=["state"],
-        ),
-        "action": ModalityConfig(
-            delta_indices=list(range(16)),
-            modality_keys=["action"],
-            action_configs=[
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-            ],
-        ),
-        "language": ModalityConfig(
-            delta_indices=[0],
-            modality_keys=["annotation.human.action.task_description"],
-        ),
-    },
-    "neural_gr1": {
-        "video": ModalityConfig(
-            delta_indices=[0],
-            modality_keys=["ego_view"],
-        ),
-        "state": ModalityConfig(
-            delta_indices=[0],
             modality_keys=[
-                "left_arm",
-                "left_hand",
-                "left_leg",
-                "neck",
-                "right_arm",
-                "right_hand",
-                "right_leg",
-                "waist",
+                "state"
             ],
         ),
         "action": ModalityConfig(
             delta_indices=list(range(16)),
             modality_keys=[
-                "left_arm",
-                "left_hand",
-                "left_leg",
-                "neck",
-                "right_arm",
-                "right_hand",
-                "right_leg",
-                "waist",
+                "action"
             ],
             action_configs=[
                 ActionConfig(
@@ -1262,120 +1306,7 @@ PRETRAIN_MODALITY_CONFIGS = {
                     type=ActionType.NON_EEF,
                     format=ActionFormat.DEFAULT,
                 ),
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-            ],
-        ),
-        "language": ModalityConfig(
-            delta_indices=[0],
-            modality_keys=["annotation.human.action.task_description"],
-        ),
-    },
-    "new_embodiment": {
-        "video": ModalityConfig(
-            delta_indices=[0],
-            modality_keys=["ego_view"],
-        ),
-        "state": ModalityConfig(
-            delta_indices=[0],
-            modality_keys=[
-                "left_arm",
-                "left_hand",
-                "left_leg",
-                "neck",
-                "right_arm",
-                "right_hand",
-                "right_leg",
-                "waist",
-            ],
-        ),
-        "action": ModalityConfig(
-            delta_indices=list(range(16)),
-            modality_keys=[
-                "left_arm",
-                "left_hand",
-                "left_leg",
-                "neck",
-                "right_arm",
-                "right_hand",
-                "right_leg",
-                "waist",
-            ],
-            action_configs=[
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-                ActionConfig(
-                    rep=ActionRepresentation.ABSOLUTE,
-                    type=ActionType.NON_EEF,
-                    format=ActionFormat.DEFAULT,
-                ),
-            ],
+            ]
         ),
         "language": ModalityConfig(
             delta_indices=[0],

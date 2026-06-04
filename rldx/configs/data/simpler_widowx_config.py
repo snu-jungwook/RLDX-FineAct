@@ -35,17 +35,17 @@ simpler_widowx = {
     "state": ModalityConfig(
         delta_indices=[0],
         modality_keys=[
-            "end_effector_position",
-            "end_effector_rotation",
+            "eef_position",
+            "eef_rotation",
             "gripper_position",
         ],
     ),
     "action": ModalityConfig(
         delta_indices=list(range(0, 16)),
         modality_keys=[
-            "end_effector_position",
-            "end_effector_rotation",
-            "gripper_close",
+            "eef_position_delta",
+            "eef_rotation_delta",
+            "gripper_position",
         ],
         action_configs=[
             # end_effector_position

@@ -100,6 +100,8 @@ ipython_config.py
 .pdm-python
 .pdm-build/
 __pypackages__/
+# Pixi package manager environment (created during env install, ~14GB)
+.pixi/
 
 # IDEs
 .vscode/

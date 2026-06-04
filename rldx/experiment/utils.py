@@ -18,9 +18,12 @@
 
 import copy
 import importlib
+import json
+import os
 from pathlib import Path
 import shutil
 import sys
+from typing import Any, Dict, List, Optional
 
 from termcolor import colored
 from transformers import TrainerCallback
@@ -113,6 +116,133 @@ def load_modality_config(modality_config_path: str):
         _print(f"\n[i] Loaded modality config: {path}")
     else:
         raise FileNotFoundError(f"Modality config path does not exist: {modality_config_path}")
+
+
+# ---------------------------------------------------------------------------
+# Per-embodiment discrete CTF head spec builder
+# ---------------------------------------------------------------------------
+# Ported from FineAct gr00t/data/g0_pretrain_mix.py:587-692. Used only when
+# --per-embodiment-discrete-specs is set; if the flag is off none of this is
+# invoked, leaving the legacy single-embodiment CTF path untouched.
+
+
+def _read_action_spec_from_modality_json(
+    modality_path: str, action_keys_with_prefix: List[str]
+) -> Dict[str, Any]:
+    """Parse one dataset's meta/modality.json and return the action spec
+    needed to size a per-embodiment discrete head set.
+
+    action_keys_with_prefix: from modality_config["action"].modality_keys.
+    Values may carry an "action." prefix (as seen in some pt_data_config
+    entries) or not — we strip it defensively.
+    """
+    with open(modality_path, "r") as f:
+        modality = json.load(f)
+    action_modality = modality.get("action", {})
+
+    requested = {k.replace("action.", "", 1) for k in action_keys_with_prefix}
+    filtered = {k: v for k, v in action_modality.items() if k in requested}
+    sorted_items = sorted(filtered.items(), key=lambda kv: kv[1].get("start", 0))
+
+    action_dim = 0
+    discrete_indices: List[int] = []
+    per_step_min: List[float] = []
+    per_step_max: List[float] = []
+    for key, info in sorted_items:
+        start, end = int(info["start"]), int(info["end"])
+        dim_len = end - start
+        dtype = info.get("dtype")
+        range_vals = info.get("range")
+        is_discrete = dtype == "int64"
+        if range_vals and len(range_vals) >= 2:
+            lo, hi = float(range_vals[0]), float(range_vals[1])
+        else:
+            lo, hi = -1.0, 1.0
+        for _ in range(dim_len):
+            if is_discrete:
+                discrete_indices.append(action_dim)
+            per_step_min.append(lo)
+            per_step_max.append(hi)
+            action_dim += 1
+
+    return {
+        "action_dim": action_dim,
+        "discrete_indices": discrete_indices,
+        "per_step_min": per_step_min,
+        "per_step_max": per_step_max,
+    }
+
+
+def build_per_embodiment_discrete_specs(
+    datasets,
+    modality_configs: Dict[str, Any],
+    embodiment_id_mapping: Dict[str, int],
+    force_all_continuous: bool = False,
+) -> Dict[int, Dict[str, Any]]:
+    """Build the {emb_id (int) -> spec dict} used by the per-embodiment CTF
+    head builder.
+
+    datasets: list of SingleDatasetConfig dataclass instances (from
+              run_config.data.datasets after assemble_run_config) OR list
+              of raw dicts with the same fields. Accepts both via duck typing.
+    modality_configs: config.data.modality_configs (dict keyed by
+              embodiment_tag string → {video, state, action, language}).
+    embodiment_id_mapping: EMBODIMENT_TAG_TO_PROJECTOR_INDEX
+              (processing_rldx.py) so emb_id matches what the processor
+              writes into batch["embodiment_id"].
+    force_all_continuous: if True, every spec's discrete_indices is forced
+              to [] and per_step_min/max are overridden to [-1, 1]. Used
+              when the data pipeline normalises all dims (incl. gripper)
+              to [-1, 1] so the modality.json int64 / [0, 1] markers are
+              not the right CTF target.
+    """
+
+    def _get(entry, key):
+        if isinstance(entry, dict):
+            return entry.get(key)
+        return getattr(entry, key, None)
+
+    specs: Dict[int, Dict[str, Any]] = {}
+    for entry in datasets:
+        tag = _get(entry, "embodiment_tag")
+        if tag not in embodiment_id_mapping:
+            raise ValueError(
+                f"Embodiment tag '{tag}' missing from EMBODIMENT_TAG_TO_PROJECTOR_INDEX. "
+                "Add it to rldx/model/core/processing_rldx.py before enabling "
+                "--per-embodiment-discrete-specs."
+            )
+        emb_id = int(embodiment_id_mapping[tag])
+        if emb_id in specs:
+            continue
+        if tag not in modality_configs or "action" not in modality_configs[tag]:
+            raise ValueError(
+                f"modality_configs missing 'action' entry for embodiment '{tag}'. "
+                "Check --modality-config-path covers every embodiment in the mix."
+            )
+        action_keys = list(modality_configs[tag]["action"].modality_keys)
+        dataset_paths = _get(entry, "dataset_paths")
+        if not dataset_paths:
+            raise ValueError(f"dataset_paths empty for embodiment '{tag}'")
+        modality_path = os.path.join(dataset_paths[0], "meta", "modality.json")
+        if not os.path.exists(modality_path):
+            raise FileNotFoundError(
+                f"meta/modality.json not found for embodiment '{tag}' at {modality_path}. "
+                "Per-embodiment discrete specs require this file in each dataset."
+            )
+        spec = _read_action_spec_from_modality_json(modality_path, action_keys)
+        if force_all_continuous:
+            a_dim = spec["action_dim"]
+            spec["discrete_indices"] = []
+            spec["per_step_min"] = [-1.0] * a_dim
+            spec["per_step_max"] = [1.0] * a_dim
+        specs[emb_id] = spec
+        _print(
+            f"[per-embodiment-discrete-specs] emb_id={emb_id} tag='{tag}' "
+            f"action_dim={spec['action_dim']} "
+            f"discrete_idx={spec['discrete_indices']}"
+            + (" [force_all_continuous]" if force_all_continuous else "")
+        )
+    return specs
 
 
 # ---------------------------------------------------------------------------

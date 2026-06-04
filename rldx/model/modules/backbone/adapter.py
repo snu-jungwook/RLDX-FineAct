@@ -74,6 +74,7 @@ class VTCQwen3VLBackbone(nn.Module):
             from rldx.model.modules.backbone.modeling_vtc import LayerWrapper
 
             backbone_config = AutoConfig.from_pretrained(model_name, **transformers_loading_kwargs)
+            backbone_config.text_config.vocab_size = 153720
             if motion_config is not None:
                 for k, v in motion_config.items():
                     setattr(backbone_config.vision_config, k, v)

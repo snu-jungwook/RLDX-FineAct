@@ -1,11 +1,20 @@
-# pixi environments for RTX 5090 / Blackwell (sm_120) builds.
+# pixi environments for Blackwell builds.
 #
 # Two environments are provided:
 #
 #   ``rldx``      — training-stable. CUDA 12.8 + torch 2.8.0+cu128 +
-#                   flash-attn source-built for sm_120. Use for any
-#                   training, finetune, eval, or rollout that does NOT
-#                   need the inference-acceleration suite.
+#                   flash-attn source-built for the host's Blackwell
+#                   arch. Use for any training, finetune, eval, or
+#                   rollout that does NOT need the inference-
+#                   acceleration suite.
+#
+#                   NHNHOME deployment (B200) retargets this env from
+#                   the upstream sm_120 (RTX 5090) default to sm_100
+#                   (B200). See ``docs/b200_setup.md``. If you redeploy
+#                   on RTX 5090 / 6000 Ada Blackwell, switch
+#                   ``FLASH_ATTN_CUDA_ARCHS`` and
+#                   ``TORCH_CUDA_ARCH_LIST`` below back to ``120`` /
+#                   ``sm_120``.
 #
 #   ``inference`` — accelerated inference. CUDA 13.0 + torch 2.10.0+cu130 +
 #                   flash-attn source-built for sm_120. Required by
@@ -13,19 +22,23 @@
 #                   CUDAGraph / Triton kernel chains). The Inductor
 #                   PTX/CUBIN generation paths target sm_120 natively
 #                   only on the cu130 toolchain, so this env cannot
-#                   share the cu128 toolkit with ``rldx``.
+#                   share the cu128 toolkit with ``rldx``. The
+#                   inference env is intentionally NOT retargeted for
+#                   B200 — NHNHOME currently only exercises the rldx
+#                   training env.
 #
-# flash-attn ships no sm_120 wheel, so each env source-builds flash-attn
-# against its own torch / cuda-toolkit (see the per-feature
+# flash-attn ships no Blackwell wheel, so each env source-builds
+# flash-attn against its own torch / cuda-toolkit (see the per-feature
 # ``install-flash-attn`` task).  flash-attn uses its own arch selector
-# ``FLASH_ATTN_CUDA_ARCHS`` (not ``TORCH_CUDA_ARCH_LIST``) — the task
-# pins it to ``"120"`` so we don't waste 75 % of the build time on
-# sm_80 / sm_90 / sm_100 kernels we'll never run.  The two envs install
+# ``FLASH_ATTN_CUDA_ARCHS`` (not ``TORCH_CUDA_ARCH_LIST``) — the rldx
+# task pins it to ``"100"`` (B200) so we don't waste build time on
+# sm_80 / sm_90 / sm_120 kernels we'll never run.  The two envs install
 # into separate ``.pixi/envs/{rldx,inference}`` directories and do not
 # share build artifacts.
 #
 # The uv path (root pyproject.toml) stays canonical for SM_80/SM_90.
-# See ``docs/installation.md`` for which path to pick.
+# See ``docs/installation.md`` and ``docs/b200_setup.md`` for which
+# path to pick.
 
 [workspace]
 channels = ["nvidia", "conda-forge"]
@@ -107,19 +120,19 @@ websockets = ">=13.0"
 
 # flash-attn ignores ``TORCH_CUDA_ARCH_LIST`` and uses its own
 # ``FLASH_ATTN_CUDA_ARCHS`` (semicolon-separated, default
-# ``"80;90;100;120"``). On a single-GPU sm_120 host the other three
-# archs are pure waste — building only ``"120"`` cuts wall-clock
-# time roughly 4×. ``FLASH_ATTENTION_FORCE_BUILD=TRUE`` skips the
-# pre-built wheel lookup so the source build always runs.
+# ``"80;90;100;120"``). On a single-arch B200 (sm_100) host the
+# other three archs are pure waste — building only ``"100"`` cuts
+# wall-clock time roughly 4×. ``FLASH_ATTENTION_FORCE_BUILD=TRUE``
+# skips the pre-built wheel lookup so the source build always runs.
 # ``MAX_JOBS`` is intentionally unset — ninja then defaults to
-# ``nproc``, which on a single-arch build (sm_120 only) cuts the
+# ``nproc``, which on a single-arch build (sm_100 only) cuts the
 # per-job memory footprint by ~4× vs. the 4-arch default and easily
 # fits in 188 GB RAM at full parallelism. ``CUDA_HOME`` points at
 # the env's cu128 toolchain so the build doesn't pick up a system
 # ``/usr/local/cuda-*`` that might mismatch torch's CUDA version.
 [feature.rldx.tasks.install-flash-attn]
 cmd = "pip install git+https://github.com/Dao-AILab/flash-attention.git@v2.8.3 --no-build-isolation"
-env = { FLASH_ATTN_CUDA_ARCHS = "120", FLASH_ATTENTION_FORCE_BUILD = "TRUE", CUDA_HOME = "$CONDA_PREFIX" }
+env = { FLASH_ATTN_CUDA_ARCHS = "100", FLASH_ATTENTION_FORCE_BUILD = "TRUE", CUDA_HOME = "$CONDA_PREFIX" }
 
 # ``postinstall`` is the single entry point after ``pixi install -e rldx``.
 # It chains ``install-flash-attn`` first (source build targeting sm_120) and
@@ -130,7 +143,9 @@ depends-on = ["install-flash-attn"]
 cmd = "pip install -e . --no-deps"
 
 [feature.rldx.activation]
-env = { TORCH_CUDA_ARCH_LIST = "sm_120" }
+# Retargeted from sm_120 (RTX 5090) to sm_100 (B200) for the NHNHOME
+# deployment. See docs/b200_setup.md.
+env = { TORCH_CUDA_ARCH_LIST = "sm_100" }
 
 
 # ---------------------------------------------------------------------------

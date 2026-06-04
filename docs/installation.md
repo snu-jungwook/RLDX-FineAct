@@ -6,12 +6,13 @@ simulator environments, developer tooling, and common pitfalls.
 
 ## TL;DR
 
-There are two install paths. Pick the one that matches your GPU:
+There are three install paths. Pick the one that matches your GPU:
 
 | Path | Tool |
 |---|---|
 | [Standard install](#standard-install) | `uv` |
 | [SM_120 (RTX 5090 / Blackwell)](#rtx-5090--blackwell-sm_120) | `pixi` |
+| [SM_100 (B200 / NHNHOME)](b200_setup.md) | `pixi` (rldx env, retargeted to sm_100) |
 
 ```bash
 # Standard install
